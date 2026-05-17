@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KMBUSA Exam Portal 2026</title>
+    <!-- Professional Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #0b3c5d;
+            --secondary-blue: #328cc1;
+            --accent-gold: #d9b310;
+            --light-blue-bg: #f0f4f8;
+            --pure-white: #ffffff;
+            --text-dark: #1d2731;
+            --text-muted: #64748b;
+            --success-green: #10b981;
+            --transition-smooth: cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-blue-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- Advanced Kinetic Animations --- */
+        @keyframes introFadeOut {
+            0% { opacity: 1; visibility: visible; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+
+        @keyframes logoScale {
+            0% { transform: scale(0.3) rotate(-10deg); opacity: 0; filter: blur(5px); }
+            70% { transform: scale(1.05) rotate(3deg); filter: blur(0); }
+            100% { transform: scale(1) rotate(0); opacity: 1; }
+        }
+
+        @keyframes slideUpFade {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes waveBg {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(50, 140, 193, 0.5); }
+            70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(50, 140, 193, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(50, 140, 193, 0); }
+        }
+
+        /* --- Interactive Background Blobs --- */
+        .bg-blob {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(50,140,193,0.08) 0%, rgba(255,255,255,0) 70%);
+            top: -200px;
+            right: -200px;
+            z-index: -1;
+            border-radius: 50%;
+        }
+        .bg-blob-2 {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(11,60,93,0.05) 0%, rgba(255,255,255,0) 70%);
+            bottom: -150px;
+            left: -150px;
+            z-index: -1;
+            border-radius: 50%;
+        }
+
+        /* --- Intro Screen Overhaul --- */
+        #intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #061f30;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--pure-white);
+            z-index: 10000;
+            text-align: center;
+            padding: 30px;
+            overflow: hidden;
+        }
+
+        /* Wave fluid effect in intro */
+        #intro-screen::before {
+            content: '';
+            position: absolute;
+            width: 200vw;
+            height: 200vw;
+            top: -150vw;
+            left: -50vw;
+            background: linear-gradient(180deg, rgba(11,60,93,0.3) 0%, rgba(6,31,48,0) 100%);
+            border-radius: 40%;
+            animation: waveBg 15s infinite linear;
+            z-index: 1;
+        }
+
+        .intro-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #intro-screen img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 4px solid var(--pure-white);
+            margin-bottom: 25px;
+            animation: logoScale 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, pulseRing 2.5s infinite;
+            object-fit: cover;
+            background: white;
+        }
+
+        #intro-screen h1 {
+            font-size: 3rem;
+            letter-spacing: 4px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            opacity: 0;
+            animation: slideUpFade 0.8s var(--transition-smooth) 0.4s forwards;
+        }
+
+        #intro-screen .full-name {
+            font-size: 1.2rem;
+            color: var(--secondary-blue);
+            font-weight: 500;
+            max-width: 600px;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+            opacity: 0;
+            animation: slideUpFade 0.8s var(--transition-smooth) 0.7s forwards;
+        }
+
+        #intro-screen .est-tag {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 10px;
+            opacity: 0;
+            animation: slideUpFade 0.8s var(--transition-smooth) 1s forwards;
+        }
+
+        /* --- Header & Navigation Banner --- */
+        header {
+            background: linear-gradient(90deg, var(--primary-blue) 0%, #082d46 100%);
+            color: var(--pure-white);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+        }
+
+        .brand-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .brand-section img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.8);
+            transition: transform 0.5s ease;
+        }
+
+        .brand-section:hover img {
+            transform: rotate(360deg);
+        }
+
+        .brand-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav {
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            color: #94a3b8;
+            border: none;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: flex, background-color, color;
+            transition-duration: 0.3s;
+            position: relative;
+        }
+
+        .nav-btn:hover {
+            color: var(--pure-white);
+        }
+
+        .nav-btn.active {
+            color: var(--pure-white);
+            background-color: rgba(255,255,255,0.08);
+        }
+
+        .nav-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 20%;
+            width: 60%;
+            height: 3px;
+            background-color: var(--secondary-blue);
+            border-radius: 2px;
+        }
+
+        /* --- View Container Config --- */
+        .page-view {
+            display: none;
+            max-width: 780px;
+            margin: 40px auto;
+            padding: 0 20px;
+            opacity: 0;
+        }
+
+        .page-view.active-view {
+            display: block;
+            animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .panel {
+            background-color: var(--pure-white);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(11, 60, 93, 0.04);
+            border: 1px solid rgba(11, 60, 93, 0.05);
+            padding: 45px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Upper subtle bar design */
+        .panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary-blue), var(--primary-blue));
+        }
+
+        .panel-header {
+            text-align: center;
+            margin-bottom: 35px;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 25px;
+        }
+
+        .panel-header h2 {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .panel-header p {
+            color: var(--text-muted);
+            margin-top: 6px;
+            font-size: 0.95rem;
+        }
+
+        /* --- Modern Form Architecture --- */
+        .form-group {
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            font-size: 0.88rem;
+            transition: color 0.3s ease;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.98rem;
+            color: var(--text-dark);
+            transition: all 0.25s var(--transition-smooth);
+            background-color: #f8fafc;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--secondary-blue);
+            background-color: var(--pure-white);
+            box-shadow: 0 4px 12px rgba(50, 140, 193, 0.08);
+        }
+
+        .form-group:focus-within label {
+            color: var(--secondary-blue);
+        }
+
+        button.submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #0d466c 100%);
+            color: var(--pure-white);
+            border: none;
+            padding: 15px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s var(--transition-smooth);
+            box-shadow: 0 4px 12px rgba(11, 60, 93, 0.15);
+            margin-top: 10px;
+        }
+
+        button.submit-btn:hover {
+            background: linear-gradient(135deg, var(--secondary-blue) 0%, var(--primary-blue) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(50, 140, 193, 0.25);
+        }
+
+        button.submit-btn:active {
+            transform: translateY(0);
+        }
+
+        button.submit-btn:disabled {
+            background: #cbd5e1;
+            color: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* --- About Us Typography Modules --- */
+        .about-text {
+            color: var(--text-dark);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .section-title {
+            color: var(--primary-blue);
+            margin: 35px 0 15px 0;
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 6px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .feature-list li {
+            margin-bottom: 14px;
+            padding-left: 28px;
+            position: relative;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 2px;
+            top: 2px;
+            width: 18px;
+            height: 18px;
+            background-color: rgba(50,140,193,0.1);
+            color: var(--secondary-blue);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .contact-card {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 12px;
+            transition: all 0.3s var(--transition-smooth);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--secondary-blue);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.03);
+        }
+
+        .contact-card strong {
+            color: var(--primary-blue);
+            display: block;
+            margin-bottom: 6px;
+            font-size: 1.1rem;
+        }
+
+        /* --- Modern Popup Confirmation --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(6, 31, 48, 0.4);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+
+        .modal-content {
+            background: var(--pure-white);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 480px;
+            width: 90%;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.2);
+            transform: scale(0.9);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .modal.open .modal-content {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .modal-content .icon-box {
+            width: 74px;
+            height: 74px;
+            background-color: #ecfdf5;
+            color: var(--success-green);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.2rem;
+            margin: 0 auto 20px auto;
+            border: 2px solid #a7f3d0;
+        }
+
+        .modal-content h3 {
+            color: var(--primary-blue);
+            font-size: 1.7rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .modal-content p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-size: 0.98rem;
+            line-height: 1.5;
+        }
+
+        .modal-content button {
+            background-color: var(--success-green);
+            color: white;
+            border: none;
+            padding: 13px 35px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.2s;
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2);
+        }
+
+        .modal-content button:hover {
+            background-color: #059669;
+        }
+
+        /* Tablet/Mobile Responsive fixes */
+        @media (max-width: 650px) {
+            .contact-grid { grid-template-columns: 1fr; }
+            .panel { padding: 25px 20px; }
+            #intro-screen h1 { font-size: 2.3rem; }
+            #intro-screen .full-name { font-size: 1rem; }
+            .nav-container { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Adaptive Background Particle Blobs -->
+    <div class="bg-blob"></div>
+    <div class="bg-blob-2"></div>
+
+    <!-- Micro-Animated Intro Screen Overlay -->
+    <div id="intro-screen">
+        <div class="intro-content">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYHbrqEegUN2m6QuS_MP80cGuqtEgD3qqngA&s" alt="KMBUSA Logo">
+            <h1>KMBUSA</h1>
+            <div class="full-name">Kilinochchi Maths Bio University Students' Association</div>
+            <div class="est-tag">Established 2024</div>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation Bar Component -->
+    <header>
+        <div class="nav-container">
+            <div class="brand-section" onclick="location.reload()">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYHbrqEegUN2m6QuS_MP80cGuqtEgD3qqngA&s" alt="KMBUSA Small Logo">
+                <span class="brand-name">KMBUSA</span>
+            </div>
+            <nav>
+                <button class="nav-btn active" onclick="switchPage('form-page', this)">ADMISSION FORM</button>
+                <button class="nav-btn" onclick="switchPage('about-page', this)">ABOUT US</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Content View 1: Admission Registry -->
+    <main id="form-page" class="page-view active-view">
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Exam Admission Registry</h2>
+                <p>Application Portal for the KMBUSA Competitive Examinations 2026</p>
+            </div>
+
+            <form id="admissionForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name (முழுப் பெயர்)</label>
+                    <input type="text" id="fullName" required placeholder="e.g., Ramanathan Karthik" autocomplete="name">
+                </div>
+
+                <div class="form-group">
+                    <label for="nic">NIC Number (தேசிய அடையாள அட்டை எண்)</label>
+                    <input type="text" id="nic" required placeholder="e.g., 2004XXXXXXXX or XXXXXXXXv">
+                </div>
+
+                <div class="form-group">
+                    <label for="batch">Academic Batch (பிரிவு)</label>
+                    <select id="batch" required>
+                        <option value="" disabled selected>Select your Batch group...</option>
+                        <option value="2024">2024</option>
+                        <option value="2025">2025</option>
+                        <option value="2026">2026</option>
+                        <option value="Other">Other Options</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="stream">Educational Stream (பாடநெறிப் பிரிவு)</label>
+                    <select id="stream" required>
+                        <option value="" disabled selected>Select your Stream structure...</option>
+                        <option value="Biological Science">Biological Science (உயிரியல் பிரிவு)</option>
+                        <option value="Physical Science">Physical Science (கணிதப் பிரிவு)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number (தொடர்பு எண்)</label>
+                    <input type="tel" id="phone" required placeholder="e.g., 077XXXXXXXX">
+                </div>
+
+                <div class="form-group">
+                    <label for="school">School Name (பாடசாலையின் பெயர்)</label>
+                    <input type="text" id="school" required placeholder="e.g., Kilinochchi Hindu College">
+                </div>
+
+                <button type="submit" id="submitBtn" class="submit-btn">Submit Application Profile</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Page Content View 2: About Us -->
+    <div id="about-page" class="page-view">
+        <div class="panel">
+            <div class="panel-header">
+                <h2>எங்களைப் பற்றி (About Us)</h2>
+                <p>KMBUSA Overview & Directives</p>
+            </div>
+            
+            <div class="about-text">
+                <p>
+                    <strong>KMBUSA (Kilinochchi Maths Bio University Students' Association)</strong> என்பது இலங்கையின் கிளிநொச்சி மாவட்டத்தைச் சேர்ந்த பல்கலைக்கழக மாணவர்களால் நடத்தப்படும் ஒரு கல்விசார் அமைப்பாகும். இதன் முக்கிய நோக்கங்கள் மற்றும் செயல்பாடுகள் சுருக்கமாக கீழே தரப்பட்டுள்ளன:
+                </p>
+
+                <div class="section-title">
+                    <span>📌 முக்கிய செயல்பாடுகள்</span>
+                </div>
+                <ul class="feature-list">
+                    <li><strong>மாதிரிப் பரீட்சைகள்:</strong> உயர்தர (A/L) கணித மற்றும் உயிரியல் பிரிவு மாணவர்களுக்கான பிரத்யேக மாதிரி வினாத்தாள்களைத் தயாரித்து பரீட்சைகளை நடத்துகின்றனர்.</li>
+                    <li><strong>கல்வி வழிகாட்டல்:</strong> உயர்தரப் பரீட்சைக்குத் தோற்றும் மற்றும் பரீட்சை முடித்த மாணவர்களுக்கு உயர்கல்வி மற்றும் பல்கலைக்கழகப் பாடநெறிகள் (University Courses) தொடர்பான விழிப்புணர்வை வழங்குகின்றனர்.</li>
+                    <li><strong>மாணவர் மேம்பாடு:</strong> கிளிநொச்சி மாவட்ட மாணவர்களின் கல்வித் தரத்தை உயர்த்துவதையும், பல்கலைக்கழக அனுமதியை அதிகரிப்பதையும் நோக்கமாகக் கொண்டு செயல்படுகின்றனர்.</li>
+                </ul>
+
+                <div class="section-title">
+                    <span>🔗 தொடர்புகள்</span>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <strong>Telegram Channel</strong>
+                        பரீட்சை முடிவுகள் மற்றும் அறிவிப்புகளுக்கு <span style="color:var(--secondary-blue); font-weight:600;">KMBUSAexams</span> சேனலைப் பயன்படுத்தலாம்.
+                    </div>
+                    <div class="contact-card">
+                        <strong>Facebook Community</strong>
+                        இவர்களது செயல்பாடுகளை <span style="color:var(--secondary-blue); font-weight:600;">KMBUSA Official</span> பக்கத்தில் அறியலாம்.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal Layout Box -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="icon-box">✓</div>
+            <h3>Registration Successful!</h3>
+            <p>உங்களது விண்ணப்பம் வெற்றிகரமாக சமர்ப்பிக்கப்பட்டது.<br>Your admission profile metrics have been recorded successfully.</p>
+            <button onclick="closeModal()">Return to System</button>
+        </div>
+    </div>
+
+    <!-- Core Interactive Application Engine JavaScript -->
+    <script>
+        // Insert your exact deployed Google AppScript API link here
+        const GOOGLE_SHEET_API = "https://script.google.com/macros/s/AKfycbzTMfI0OiU2aUuDcEkkstAZhrIpC3SWiE8mkgeSizsCB6t1PkaU7hNcnCtG74zxWOGN/exec";
+
+        // Handle Intro Presentation Sequence Termination
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const splash = document.getElementById('intro-screen');
+                splash.style.animation = "introFadeOut 0.6s ease-in forwards";
+                setTimeout(() => {
+                    splash.style.display = 'none';
+                }, 600);
+            }, 3500); // 3.5 seconds duration allowing all structured text items to read cleanly
+        });
+
+        // Modular View Changer 
+        function switchPage(targetViewId, navigationButton) {
+            const currentActiveView = document.querySelector('.page-view.active-view');
+            
+            if (currentActiveView && currentActiveView.id !== targetViewId) {
+                // Apply directional animation exit states
+                currentActiveView.style.opacity = '0';
+                currentActiveView.style.transform = 'translateY(15px)';
+                currentActiveView.style.transition = 'all 0.25s ease';
+                
+                setTimeout(() => {
+                    document.querySelectorAll('.page-view').forEach(view => view.classList.remove('active-view'));
+                    document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+                    
+                    const targetView = document.getElementById(targetViewId);
+                    targetView.style.transform = 'translateY(15px)';
+                    targetView.style.opacity = '0';
+                    targetView.classList.add('active-view');
+                    
+                    // Force clean reflow layout repaint
+                    targetView.offsetHeight; 
+                    
+                    targetView.style.transform = 'translateY(0)';
+                    targetView.style.opacity = '1';
+                    targetView.style.transition = 'all 0.4s var(--transition-smooth)';
+                    navigationButton.classList.add('active');
+                }, 250);
+            }
+        }
+
+        // Asynchronous Data Pipeline Submission Handling
+        document.getElementById('admissionForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const actionBtn = document.getElementById('submitBtn');
+            actionBtn.disabled = true;
+            actionBtn.innerText = "Processing Encrypted Submission...";
+
+            const packet = {
+                fullName: document.getElementById('fullName').value,
+                nic: document.getElementById('nic').value,
+                batch: document.getElementById('batch').value,
+                stream: document.getElementById('stream').value,
+                phone: document.getElementById('phone').value,
+                school: document.getElementById('school').value
+            };
+
+            fetch(GOOGLE_SHEET_API, {
+                method: "POST",
+                mode: "no-cors", 
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(packet)
+            })
+            .then(() => {
+                const modal = document.getElementById('successModal');
+                modal.style.display = 'flex';
+                // Trigger dynamic spring entry animation framing
+                setTimeout(() => modal.classList.add('open'), 50);
+                document.getElementById('admissionForm').reset();
+            })
+            .catch(err => {
+                alert("Network operational conflict experienced. Please check connectivity matrix.");
+                console.error("Pipeline failure log summary:", err);
+            })
+            .finally(() => {
+                actionBtn.disabled = false;
+                actionBtn.innerText = "Submit Application Profile";
+            });
+        });
+
+        function closeModal() {
+            const modal = document.getElementById('successModal');
+            modal.classList.remove('open');
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+    </script>
+</body>
+</html>
